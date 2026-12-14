@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$G$ 是无向简单图。",
+      "id": "graph_domain",
+      "lean_fragment": "∀ (V : Type*) (G : SimpleGraph V),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The chromatic number $\\chi(G)$ is the least cardinality of a set of colors admitting a proper vertex coloring of $G$.",
+      "id": "chromatic_cardinal",
+      "lean_fragment": "let chromaticCardinal (W : Type _) (K : SimpleGraph W) :=\n    sInf {κ : Cardinal | κ ≤ Cardinal.mk W ∧\n      ∃ (C : Type _) (_ : Cardinal.mk C = κ), Nonempty (K.Coloring C)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个小于 $m$ 的无限基数 $n$，",
+      "id": "infinite_target",
+      "lean_fragment": "∀ (n : Cardinal),\n    Cardinal.aleph0 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cardinals satisfy $\\aleph_0\\le n<m=\\chi(G)$.",
+      "id": "strict_parent_bound",
+      "lean_fragment": "n < chromaticCardinal V G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "取子图时可以删去顶点，也可以删去保留顶点之间的边。",
+      "id": "ordinary_subgraph",
+      "lean_fragment": "∃ H : G.Subgraph,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "都有一个色数恰为 $n$ 的子图 $H$？",
+      "id": "exact_chromatic_witness",
+      "lean_fragment": "∃ H : G.Subgraph, chromaticCardinal H.verts H.coe = n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f29bda35632d0d2f70a3a1c4c331d9b57dd57c92",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies which graphs and target cardinals are quantified over, permits deletion of vertices and edges, and requires the chosen subgraph to have exactly the target chromatic number.",
+      "credit": "Fred Galvin posed the question. Paul Erdős recorded it in his 1981 survey. Péter Komjáth later showed that a model of set theory can contain a counterexample.",
+      "motivation": "The question asks whether subgraphs can realize every smaller infinite chromatic number of a graph.",
+      "statement": "Does every graph $G$ of infinite chromatic number $m$ contain, for each infinite cardinal $n<m$, a subgraph $H$ of chromatic number exactly $n$?",
+      "title": "Galvin’s question on subgraphs of smaller infinite chromatic number"
+    },
+    "zh": {
+      "contribution": "形式化目标明确了母图和目标基数的量化范围，允许从母图删去顶点和边，并要求所得子图的色数恰等于目标基数。",
+      "credit": "Fred Galvin 提出此问，Paul Erdős 在 1981 年的综述中记录。Péter Komjáth 后来证明，存在反例与集合论公理相对一致。",
+      "motivation": "这个问题考察取子图能否实现母图的每一个较小无限色数。",
+      "statement": "设图 $G$ 的色数是无限基数 $m$。对每个小于 $m$ 的无限基数 $n$，$G$ 是否都有一个色数恰为 $n$ 的子图 $H$？",
+      "title": "Galvin 关于较小无限色数子图的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-015632-FC90-InfiniteChromaticNumbersOfSubgraphs",
+  "review_scope": {
+    "boundary_cases": "有限 n 排除，阿列夫零作为最小无限目标保留。n 等于母图色数排除。色数恰为阿列夫零的母图不存在更小的无限目标。",
+    "correspondence": {
+      "conclusion": "给定前提后存在普通子图，其实际邻接关系上的最少染色基数恰等于该目标基数。",
+      "correspondence": "将原问的 m 取成母图色数，把 n 保留为全称。新版局部定义的上界保留最小可行色数，H.coe 和 H.verts 将结论放在实际子图上。",
+      "definitions": "以无向简单图为对象。色数由可适当染色的颜色基数的最小元给出。子图保留顶点子集和母图边的子集。",
+      "hypotheses": "全称量化顶点类型、母图和目标基数。两个前提是目标基数至少为阿列夫零且严格小于母图色数，后者同时保证母图色数无限。",
+      "reviewer": "site-review-lrSBLQjBLEQ3QbGcnfQLH69Zn2v1QnjeHcX4OShBo7c",
+      "scope": "冻结命题完整收录普通子图主问。诱导反例、Hajnal 与 Erdős 的围长问题以及带广义连续统假设的索引变体各自有不同的适用条件。",
+      "source_statement": "Erdős 的 1981 年综述第 VII 节在作者存档本第 15 页开头记录 Galvin 的普通子图主问。原句先任取两个严格递减的无限基数，再问每张大色数图是否有指定小色数的子图。"
+    },
+    "dependencies": "依赖固定 Mathlib 的 SimpleGraph、Coloring、Subgraph.coe、Type*、Cardinal.mk 和基数序的 sInf。固定 Formal Conjectures 提供命题和色数定义的对照。",
+    "domains": "顶点类型取一个任意宇宙的所有类型，图限定为无向简单图。颜色类型、母图和子图的基数在该实例的同一宇宙内比较。",
+    "nonvacuity": "阿列夫二大小的完全图的色数为阿列夫二，阿列夫一是合格目标，其对应的完全子图给出一项精确色数见证。",
+    "preparer": "site-publication-f29bda35632d0d2f70a3a1c4c331d9b57dd57c92",
+    "reviewer": "site-review-lrSBLQjBLEQ3QbGcnfQLH69Zn2v1QnjeHcX4OShBo7c",
+    "source_sha256": "599d445beb861c886e8b03edf7f4115ba613dedb1eb8c834f7b58dad225a52b7",
+    "target_digest": "07611203e03b6c9e5b946328931da201c2f0c392254d8c307502712aabd799b3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fred Galvin"
+    ],
+    "locator": "Paul Erdős, Combinatorica 1 (1981), Section VII, Miscellaneous Problems, opening paragraph on p. 15 of the author’s archived copy.",
+    "path": "README.md",
+    "prior_credit": "Fred Galvin posed the question. Paul Erdős recorded it in his 1981 survey.",
+    "revision": "f29bda35632d0d2f70a3a1c4c331d9b57dd57c92",
+    "sha256": "599d445beb861c886e8b03edf7f4115ba613dedb1eb8c834f7b58dad225a52b7"
+  },
+  "source_digest": "599d445beb861c886e8b03edf7f4115ba613dedb1eb8c834f7b58dad225a52b7",
+  "sources": {
+    "README.md": {
+      "sha256": "599d445beb861c886e8b03edf7f4115ba613dedb1eb8c834f7b58dad225a52b7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (V : Type*) (G : SimpleGraph V),\n  let chromaticCardinal (W : Type _) (K : SimpleGraph W) :=\n    sInf {κ : Cardinal | κ ≤ Cardinal.mk W ∧\n      ∃ (C : Type _) (_ : Cardinal.mk C = κ), Nonempty (K.Coloring C)}\n  ∀ (n : Cardinal),\n    Cardinal.aleph0 ≤ n → n < chromaticCardinal V G →\n      ∃ H : G.Subgraph, chromaticCardinal H.verts H.coe = n\n)\n",
+    "state": "preparing",
+    "target_digest": "07611203e03b6c9e5b946328931da201c2f0c392254d8c307502712aabd799b3"
+  },
+  "target_id": "proposition"
+}
