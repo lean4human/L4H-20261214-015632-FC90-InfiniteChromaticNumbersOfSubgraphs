@@ -13,11 +13,11 @@
     "proposition": {
       "kind": "open-question",
       "state": "preparing",
-      "target_digest": "7849c45ee1bad5a29346f1a96d4c2b3f7fe99f7c231d73e8aa4e1948d8f72517",
+      "target_digest": "07611203e03b6c9e5b946328931da201c2f0c392254d8c307502712aabd799b3",
       "source": {
-        "revision": "004d55fc319e1ec619cbce07206bdadf2beedaf4",
+        "revision": "f29bda35632d0d2f70a3a1c4c331d9b57dd57c92",
         "path": "README.md",
-        "sha256": "552d01de567e6a77c0ec6c53544f281de38c0bd47a6566c6a8ab59235d4bc3fe",
+        "sha256": "599d445beb861c886e8b03edf7f4115ba613dedb1eb8c834f7b58dad225a52b7",
         "authors": [
           "Fred Galvin"
         ],
