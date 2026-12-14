@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7849c45ee1bad5a29346f1a96d4c2b3f7fe99f7c231d73e8aa4e1948d8f72517",
-      "source": {
-        "revision": "004d55fc319e1ec619cbce07206bdadf2beedaf4",
-        "path": "README.md",
-        "sha256": "552d01de567e6a77c0ec6c53544f281de38c0bd47a6566c6a8ab59235d4bc3fe",
-        "authors": [
-          "Fred Galvin"
-        ],
-        "locator": "Paul Erdős, Combinatorica 1 (1981), Section VII, Miscellaneous Problems, opening paragraph on p. 15 of the author’s archived copy.",
-        "prior_credit": "Fred Galvin posed the question. Paul Erdős recorded it in his 1981 survey."
-      },
       "reading": {
         "en": {
           "statement": "Does every graph $G$ of infinite chromatic number $m$ contain, for each infinite cardinal $n<m$, a subgraph $H$ of chromatic number exactly $n$?",
@@ -35,7 +23,43 @@
           "title": "Galvin 关于较小无限色数子图的问题",
           "value": "形式化目标明确询问一张图的子图能否实现每个较小的无限色数，并固定证明或反例需要回答的范围。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=ℵ₀ 且 χ(G)>ℵ₀ 落在适用范围内。χ(G)=ℵ₀ 时没有合格的 n。n=χ(G)、有限 n 和有限色数的母图均被前提排除。",
+        "correspondence": {
+          "conclusion": "对每组满足前提的 G 和 n，存在一个普通子图 H，其基数色数等于 n。H 可随 G 和 n 变化。",
+          "correspondence": "冻结稿中英文分别保留任意图、每个较小无限基数及恰好等于目标色数的见证。冻结 Lean 仅将由图决定的 m 消去，并使用与固定上游相同的基数染色集合。",
+          "definitions": "SimpleGraph 给出无环对称邻接。色数取可作适当染色的颜色类型基数之最小值。Subgraph 自带顶点集及保留的边，H.coe 是定义在该顶点子类型上的图。",
+          "hypotheses": "任给 V 上的 G 和基数 n，Lean 要求 ℵ₀≤n 及 n<χ(G)。把 m 代为 χ(G) 后，原文的 m>n 及两者无限均得到保留。",
+          "reviewer": "site-review-_geWxYEgEgbSdtimm4f0iCIeVTulr9uK9u5HQ-Du0uc",
+          "scope": "审核对象为清单 1111-041 主问。原文随后给出额外条件下的诱导子图结论，并另问奇圈长度和围长。各句指向各自的数学主张。",
+          "source_statement": "Erdős 1981 第 VII 节在存档本第 15 页开头记载 Galvin 主问。任取无限基数 m>n，问每张色数为 m 的图是否都有色数为 n 的普通子图。"
+        },
+        "dependencies": "冻结文件使用 Mathlib 的 SimpleGraph、Coloring、Subgraph 与 Cardinal。固定上游用同一 sInf 集合定义 chromaticCardinal。文献中的可构造性公理、GCH 和强制法均未成为目标前提。",
+        "domains": "顶点类型 V 在任意固定宇宙 u 内全称量化，n 是 Cardinal.{u}，子图顶点为同一宇宙的子类型。每个 u 均可实例化此目标。图由集合大小的顶点和对称无环边组成。",
+        "evidence": {
+          "audit_sha256": "3af5a8ab7d66873595ea1e832de34d4ba5c43d47d7a1f644242cb50e7d4032ea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9d55857327903ffcd39169c90fd329b3b1b53b4b19abc09c46278591a81cf4ac"
+        },
+        "nonvacuity": "在允许该基数的宇宙内，ℵ₂ 个顶点的完全图满足前提。令 n=ℵ₁，可取 ℵ₁ 个顶点上的完全子图。完全图的着色必须单射，顶点自身提供同基数上界。",
+        "preparer": "site-publication-004d55fc319e1ec619cbce07206bdadf2beedaf4",
+        "reviewer": "site-review-_geWxYEgEgbSdtimm4f0iCIeVTulr9uK9u5HQ-Du0uc",
+        "source_sha256": "552d01de567e6a77c0ec6c53544f281de38c0bd47a6566c6a8ab59235d4bc3fe",
+        "target_digest": "7849c45ee1bad5a29346f1a96d4c2b3f7fe99f7c231d73e8aa4e1948d8f72517"
+      },
+      "source": {
+        "authors": [
+          "Fred Galvin"
+        ],
+        "locator": "Paul Erdős, Combinatorica 1 (1981), Section VII, Miscellaneous Problems, opening paragraph on p. 15 of the author’s archived copy.",
+        "path": "README.md",
+        "prior_credit": "Fred Galvin posed the question. Paul Erdős recorded it in his 1981 survey.",
+        "revision": "004d55fc319e1ec619cbce07206bdadf2beedaf4",
+        "sha256": "552d01de567e6a77c0ec6c53544f281de38c0bd47a6566c6a8ab59235d4bc3fe"
+      },
+      "state": "ready",
+      "target_digest": "7849c45ee1bad5a29346f1a96d4c2b3f7fe99f7c231d73e8aa4e1948d8f72517"
     }
   }
 }
