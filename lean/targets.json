@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "7849c45ee1bad5a29346f1a96d4c2b3f7fe99f7c231d73e8aa4e1948d8f72517",
       "source": {
-        "revision": "13ba11cec357700209de05d563fd86ac77f0ba1f",
+        "revision": "004d55fc319e1ec619cbce07206bdadf2beedaf4",
         "path": "README.md",
-        "sha256": "e7fddf750caae0eee189c376acffb29e90e19b1f4c7e262f825ff3fc26e7f02b",
+        "sha256": "552d01de567e6a77c0ec6c53544f281de38c0bd47a6566c6a8ab59235d4bc3fe",
         "authors": [
           "Fred Galvin"
         ],
