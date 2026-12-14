@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-015632-FC90-InfiniteChromaticNumbersOfSubgraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7849c45ee1bad5a29346f1a96d4c2b3f7fe99f7c231d73e8aa4e1948d8f72517",
+      "source": {
+        "revision": "13ba11cec357700209de05d563fd86ac77f0ba1f",
+        "path": "README.md",
+        "sha256": "e7fddf750caae0eee189c376acffb29e90e19b1f4c7e262f825ff3fc26e7f02b",
+        "authors": [
+          "Fred Galvin"
+        ],
+        "locator": "Paul Erdős, Combinatorica 1 (1981), Section VII, Miscellaneous Problems, opening paragraph on p. 15 of the author’s archived copy.",
+        "prior_credit": "Fred Galvin posed the question. Paul Erdős recorded it in his 1981 survey."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does every graph $G$ of infinite chromatic number $m$ contain, for each infinite cardinal $n<m$, a subgraph $H$ of chromatic number exactly $n$?",
+          "title": "Galvin’s question on subgraphs of smaller infinite chromatic number",
+          "value": "A formal statement determines whether a graph’s subgraphs realize every smaller infinite chromatic cardinal and fixes the exact scope of a proof or counterexample."
+        },
+        "zh": {
+          "statement": "设图 $G$ 的色数是无限基数 $m$。对每个小于 $m$ 的无限基数 $n$，$G$ 是否都有一个色数恰为 $n$ 的子图 $H$？",
+          "title": "Galvin 关于较小无限色数子图的问题",
+          "value": "形式化目标明确询问一张图的子图能否实现每个较小的无限色数，并固定证明或反例需要回答的范围。"
+        }
+      }
+    }
+  }
 }
