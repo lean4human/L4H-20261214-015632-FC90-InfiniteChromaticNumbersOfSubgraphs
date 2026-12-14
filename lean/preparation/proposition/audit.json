@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空顶点图及有限图属于 SimpleGraph 的定义域，其色数至多为顶点基数，无法满足 n≥ℵ₀ 且小于母图色数的前提。",
+      "clause": "graph",
+      "conclusion": "结论在既定的 G 内寻找 H。把 G 纳入全称前缀使肯定方向必须处理每个合格的图。",
+      "definitions": "SimpleGraph 的邻接关系对称且反自反，并以一个关系表示边，因此给出无向、无环、无重边的图。顶点集由类型 V 表示。",
+      "dependencies": "Mathlib 的 SimpleGraph 把邻接关系、对称性及无环条件放在同一对象中。Lean 用 U 的宇宙参数接收不同集合大小的图。",
+      "hypotheses": "图的类型承担简单无向这一约定。后续两道基数不等式才限制本次问题适用的图，类型中没有可数性或连通性条件。",
+      "nonvacuity": "在 ℵ₁ 个顶点上令每对不同顶点相邻，得到简单无向图。其适当染色必为单射，故色数为 ℵ₁，允许 n=ℵ₀。",
+      "quantifiers": "前缀先任取顶点类型 V 再任取 V 上的简单图 G，随后对每个可用的基数 n 要求各自的见证。原问的图也由全称量词统摄。",
+      "scope_and_credit": "这里的全称图对象对应 Erdős 在 1981 年记载的 Galvin 主问。中英文均未加入原文紧接着讨论的诱导要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "无顶点的图可用空颜色类型完成染色，色数为零。无限完全图的最小色数等于顶点基数，定义可区分不同的无限色数。",
+      "clause": "chromatic_cardinal",
+      "conclusion": "取到的最小基数正是 χ(K)，所以母图的严格比较和子图的精确等式都使用同一个色数概念。",
+      "definitions": "K.Coloring C 是到颜色完全图的同态，因此相邻点得不同颜色。Cardinal.mk C 计算颜色类型的基数。非空基数集合在基数良序中有最小值，等于其 sInf。",
+      "dependencies": "依赖 Mathlib 的颜色图同态、Cardinal.mk 以及基数的良序。固定 Formal Conjectures 的 chromaticCardinal 定义给出同一集合，并用恒等染色与 csInf_mem 取得最小值的见证。",
+      "hypotheses": "C 与 W 在同一宇宙。令 C=W 并给每个顶点自己的颜色，就为每个简单图提供适当染色。更高宇宙的配色也可按实际用到的颜色归并为 W 的商类型。",
+      "nonvacuity": "对任意 W，简单图的无环性保证恒等函数是用 W 作颜色的适当染色。故集合始终有成员，其下确界由一个实际染色实现。",
+      "quantifiers": "对每张 K，将所有存在颜色类型 C 与适当染色的基数 k 收入一个集合。这个定义分别作用于母图 G 与子图 H.coe。",
+      "scope_and_credit": "此处在冻结目标内展开固定 Formal Conjectures 的基数色数定义。Galvin 的原问需要比较各个无限基数，有限扩展自然数的色数无法表达该区别。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "ℵ₀ 作为最小目标值由非严格不等式收入范围。n=m 由严格不等式排除。m=ℵ₀ 时量化范围为空。",
+      "clause": "cardinal_range",
+      "conclusion": "固定任意合格的 n 后才产生 H 的存在要求。因此每个较小无限色数都需由某个子图实现。",
+      "definitions": "Cardinal.aleph0 是最小无限基数，基数的严格序对应 n<m。chromaticCardinal G 给出题面中 m 的值。",
+      "dependencies": "只依赖基数 ≤、<、ℵ₀ 及前一条确定的基数色数。原问与冻结目标均在这些前提下直接提出存在主张。",
+      "hypotheses": "两个前提合起来推出 ℵ₀≤n<m，也推出 m 无限。原文对两基数的无限性及其严格次序均有对应。",
+      "nonvacuity": "取母图为 ℵ₂ 个顶点的完全图，ℵ₀ 和 ℵ₁ 均通过两道不等式。其相应大小的完全子图分别实现两个目标值。",
+      "quantifiers": "G 和 n 都取任意值，再由两个蕴含前提筛选。与先任取 m>n 再取色数恰为 m 的 G 等价，因为每张 G 决定唯一的 m=χ(G)。",
+      "scope_and_credit": "这是 Galvin 的任意无限基数范围。Komjáth 的 ℵ₂ 与 ℵ₁ 专门情形用于检验否证方向，题面依旧涵盖各对合格的基数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "普通子图允许保留全部顶点后删边，也允许保留某些顶点而取其间的任意边。空子图色数为零，无法满足本题的无限目标值。",
+      "clause": "ordinary_subgraph",
+      "conclusion": "存在见证 H 同时要有合法子图结构和 χ(H)=n，色数在 H.coe 上计算，因而只涉及其保留的边和顶点。",
+      "definitions": "Mathlib 的 Subgraph 设顶点子集及边关系，边的两端须属于该子集，且边须来自 G。H.coe 在该顶点子集上使用 H 保留的边。",
+      "dependencies": "固定 Mathlib 的 Subgraph.adj_sub 和 edge_vert 为保留边约束提供定义依据。Subgraph.coe 将邻接限制到 H.verts 的元素。",
+      "hypotheses": "只有邻接包含于 G 以及端点落在 H 的顶点集等结构条件。保留顶点之间的母图边可自由删去。",
+      "nonvacuity": "在 ℵ₁ 个顶点的完全图中，保留全部顶点但仅保留一组可数无限顶点两两之间的边。所得图含可数团及其余孤立点，具有恰好 ℵ₀ 色。",
+      "quantifiers": "每个合格的 G 与 n 都在 G.Subgraph 类型中寻找一个 H，见证可随这两个参数改变。",
+      "scope_and_credit": "Erdős 在主问之后才讨论 Galvin 的诱导子图条件结果。逐字引用的冻结定义体现主问所用的普通子图范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若求证者选空子图或独立点集，它们至多用一个颜色，不能满足 n≥ℵ₀ 时的等式。允许 n=χ(G) 则原图可直接作见证，所以严格次序有数学效力。",
+      "clause": "exact_witness",
+      "conclusion": "中文的「恰为」和英文的「exactly」由基数相等表达，保存了原文 of chromatic number n 的精确结论。",
+      "definitions": "等式两侧都是基数。左侧为 H.coe 的最小适当染色基数，既要求可用 n 色，也排除一切更小的颜色基数。",
+      "dependencies": "该条用前面审核过的 Subgraph.coe 与同一个最小基数定义。独立的强制法文献结果并非冻结目标内调用的引理。",
+      "hypotheses": "见证要求在目标基数无限且严格小于 χ(G) 时启动。其证明义务不会只由上界 n 得到。",
+      "nonvacuity": "从大小为 ℵ₂ 的完全图取大小恰为 ℵ₁ 的顶点集。适当染色在该子图上必单射且可以逐点赋色，给出上下界相等的见证。",
+      "quantifiers": "原问在全称的 G、n 之后给一个存在见证 H。否证方向相应地只需一对合格的 G、n，使每个普通子图的色数都异于 n。",
+      "scope_and_credit": "此为 Galvin 普通子图主问的肯定方向。Komjáth 在相对一致的模型中排除所有满足该等式的子图，直接对准这一全称主张的否定。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9d55857327903ffcd39169c90fd329b3b1b53b4b19abc09c46278591a81cf4ac",
+  "repository": "lean4human/L4H-20261214-015632-FC90-InfiniteChromaticNumbersOfSubgraphs",
+  "reviewer_operation": "site-review-_geWxYEgEgbSdtimm4f0iCIeVTulr9uK9u5HQ-Du0uc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős 原刊第 VII 节在作者存档第 15 页开头写明任意无限基数 m>n，并对色数为 m 的任意 G 询问色数为 n 的普通子图。冻结中英文保留这整句的范围，Lean 将 m 代为 χ(G)，以两个基数不等式表达同一前提，以普通子图的精确色数等式表达同一结论。原文下一句给 2^ℵ₀>ℵ₁ 下的诱导版本结果，随后转入奇圈长度和围长问题，三者均有各自的条件及结论。1981 年这一段没有给主问的完整解答。Komjáth 1988 的相对一致性反例对准全称主张的否定方向，但它依赖模型层面的论证。以原引版本登记 open-question 与冻结目标相符。",
+  "source_digest": "552d01de567e6a77c0ec6c53544f281de38c0bd47a6566c6a8ab59235d4bc3fe",
+  "target_id": "proposition"
+}
