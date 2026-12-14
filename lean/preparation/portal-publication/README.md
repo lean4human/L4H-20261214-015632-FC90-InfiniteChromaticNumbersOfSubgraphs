@@ -28,7 +28,7 @@ Location: Paul Erdős, Combinatorica 1 (1981), Section VII, Miscellaneous Proble
 
 Fred Galvin posed the question. Paul Erdős recorded it in his 1981 survey.
 
-Previous manuscript commit: `13ba11cec357700209de05d563fd86ac77f0ba1f`
+Previous manuscript commit: `004d55fc319e1ec619cbce07206bdadf2beedaf4`
 
 ## 中文题名
 
