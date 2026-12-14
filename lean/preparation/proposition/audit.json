@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空图及有限图都在图类型的定义域中。它们的色数至多为有限的顶点数，因而在后续严格比较处排除。",
+      "clause": "graph_domain",
+      "conclusion": "后续存在量词在当前 G 内选子图，所以肯定方向必须处理全部满足基数条件的母图。",
+      "definitions": "SimpleGraph 用对称且反自反的邻接关系表示无向、无环的简单图。相同顶点对只有一项邻接关系。",
+      "dependencies": "固定 Mathlib 的 Type* 为声明引入新宇宙参数。SimpleGraph 与后面的局部色数函数都以相同顶点类型为参数。",
+      "hypotheses": "图的唯一结构条件来自 SimpleGraph。色数大小由后面的基数比较限制，顶点基数、连通性及顶点度数均未预先指定。",
+      "nonvacuity": "取顶点集为阿列夫一大小的完全图。任何适当染色在不同顶点上取不同值，所以该图的色数为阿列夫一，可取目标阿列夫零。",
+      "quantifiers": "V 在声明的宇宙参数 u 下任取类型，G 作用于 V 并被全称量化。给定任意集合大小时可取能够容纳它的宇宙实例。",
+      "scope_and_credit": "Erdős 在 1981 年录下 Galvin 对任意母图的主问。新版将顶点宇宙直接引入声明，保留原先的全称范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "W 为空时，空颜色类型给出色数零。W 为无限完全图的顶点类型时，任意染色是单射，色数等于 W 的基数。",
+      "clause": "chromatic_cardinal",
+      "conclusion": "截断前后的可行集合具有同一个最小元。母图和子图的色数因此仍是适当顶点染色所需的最少颜色基数。",
+      "definitions": "Cardinal.mk C 给出颜色基数，K.Coloring C 是到颜色完全图的同态。基数序的非空可行集合有最小元，sInf 取出该元。",
+      "dependencies": "固定 Mathlib 的 Cardinal.mk W 锚定候选基数的宇宙，等式 Cardinal.mk C = κ 锚定颜色类型的宇宙。任意更大宇宙的配色可用按颜色划分 W 得到的商类型重编码。",
+      "hypotheses": "新增的 k 至多为 W 的基数是定义内部的筛选。恒等着色使用 W 本身作颜色，故最小可行基数已在上界内。",
+      "nonvacuity": "用 W 作颜色并将每个顶点赋予自身。无环性保证这项赋色有效，且其基数满足新增的非严格上界。",
+      "quantifiers": "对当前宇宙内的任意顶点类型 W 和图 K，候选基数 k 必须拥有一个颜色类型 C 及一项适当染色的存在见证。",
+      "scope_and_credit": "固定 Formal Conjectures 对 chromaticCardinal 取全部可行基数的最小元。第 6 版的顶点基数上界保留 Galvin 所用的同一个色数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 为任意有限基数时下界失败。n 为阿列夫零时下界成立，母图色数仍须严格更大。",
+      "clause": "infinite_target",
+      "conclusion": "肯定方向覆盖每个满足上下界的 n，包含阿列夫零及母图色数以下的较大无限基数。",
+      "definitions": "Cardinal.aleph0 是自然数集的基数，在该宇宙中是最小的无限基数。非严格不等式把阿列夫零纳入范围。",
+      "dependencies": "严格比较把 n 与母图色数统一到 Cardinal 的同一宇宙。Cardinal.aleph0 使用同一层级。",
+      "hypotheses": "第一道条件筛除有限目标色数。它与随后的严格上界共同决定哪些 n 触发存在义务。",
+      "nonvacuity": "在色数为阿列夫二的完全图上，阿列夫零和阿列夫一都通过两道基数条件，并可各取相应大小的完全子图。",
+      "quantifiers": "对每张图再任取目标基数 n。存在子图的义务在选定 n 后产生，一个图可用不同的子图实现不同 n。",
+      "scope_and_credit": "无限目标来自 Galvin 主问的起句。de Bruijn 与 Erdős 的紧致性结果及 Palomar 登记的对应声明覆盖其中的阿列夫零情形。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 m 为阿列夫零时，两道不等式无法同时成立。当 n 等于 m 时，严格上界失败，原图作见证的平凡情形被排除。",
+      "clause": "strict_parent_bound",
+      "conclusion": "只有严格小于母图色数的合格 n 才要求找 H。若给定的是合格的 m 和 n，代入色数为 m 的 G 就产生同一义务。",
+      "definitions": "chromaticCardinal V G 计算母图的最少适当染色基数。基数的严格序给出原式 n 小于 m。",
+      "dependencies": "母图通过 V 应用局部色数定义。比较的两侧由 Cardinal.mk V 和 n 的统一约束落在同一个基数类型中。",
+      "hypotheses": "n 至少为阿列夫零并小于色数 m，这两道条件已经推出 m 无限。题面显式写出的母图无限性也随之成立。",
+      "nonvacuity": "取母图为阿列夫二个顶点的完全图并取 n 为阿列夫一，两道条件均成立，可与 Komjáth 反例的基数对照。",
+      "quantifiers": "原文外层任取 m 大于 n，再任取色数为 m 的图。把唯一确定的 m 代入为母图色数后，当前全称范围与原文相同。",
+      "scope_and_credit": "严格关系来自 Fred Galvin 的普通子图主问。固定索引讨论里的 m 等于阿列夫零对应空范围，相关已证特例取 n 等于阿列夫零。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取空顶点集所得普通子图色数为零。另可固定全部顶点只选择部分边，使色数随实际保留边变化。",
+      "clause": "ordinary_subgraph",
+      "conclusion": "存在量词给出一张合法普通子图，后面的精确色数条件检验该见证保留下来的图。",
+      "definitions": "G.Subgraph 有顶点子集和独立的保留邻接关系。保留边来自 G 且两端位于所选顶点集中。",
+      "dependencies": "固定 Mathlib 的 Subgraph.adj_sub 限制边来自母图，edge_vert 和对称性使每条边两端都在顶点子集中。",
+      "hypotheses": "H 可以从母图删去顶点，所选顶点之间的母图边也可删去。Lean 结构允许保留全部顶点后删边。",
+      "nonvacuity": "在阿列夫一个顶点的完全图里保留全部顶点，仅保留某个可数无限集合内部的边。可数完全图和其余孤立点共同给出色数阿列夫零。",
+      "quantifiers": "任取满足两个基数条件的 G 和 n 后，在该 G 的普通子图中寻找 H。子图可随 G 及 n 变化。",
+      "scope_and_credit": "原文随后才说明诱导子图要求会带来的条件反例。本站主问取 Galvin 原句的普通子图，旁边的奇围长和围长问题另有独立量词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "选空图或选一组无边顶点最多只需一种颜色，无法满足无限目标。顶点数目恰为 n 的完全图具有所需精确色数。",
+      "clause": "exact_chromatic_witness",
+      "conclusion": "基数等式精确对应原文的 of chromatic number n 及题面的「恰为」。它给定了验证见证时要检查的对象和数值。",
+      "definitions": "H.verts 作类型时是由保留顶点组成的子类型。H.coe 以该类型为顶点并采用 H 保留的边，色数计算作用于这张图。",
+      "dependencies": "固定 Mathlib 的 Subgraph.coe 使用子图自己的邻接，H.verts 的子类型与 V 同宇宙。该子图和母图共用同一最小色数定义。",
+      "hypotheses": "只有 n 无穷且小于母图色数时才要求见证。等式同时要求有 n 色的适当染色，并排除全部较小色板。",
+      "nonvacuity": "在阿列夫二大小的完全母图中取阿列夫一大小的完全子图。恒等着色给上界，任意适当染色的单射性给下界。",
+      "quantifiers": "全称的 V、G、n 及两道前提在前，存在的 H 在后。否证时可给一对合格的 G、n，使每个 H 的色数均异于 n。",
+      "scope_and_credit": "这是 Galvin 主问的肯定命题。Komjáth 的相对一致性反例在相应模型中排除了全部满足该等式的普通子图。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7ffd6b9ed3324cf2c56f4082fb590e89ac80aae08539f588d072f3b827a84ccc",
+  "repository": "lean4human/L4H-20261214-015632-FC90-InfiniteChromaticNumbersOfSubgraphs",
+  "reviewer_operation": "site-review-lrSBLQjBLEQ3QbGcnfQLH69Zn2v1QnjeHcX4OShBo7c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定存档本第 15 页开头给出完整的是非问。取任意无限基数 m 大于 n，并取色数为 m 的图，询问色数恰为 n 的普通子图。中英文逐项表达这四处约束。新版 Lean 以每张图唯一的母图色数代入 m。色板候选集的上界来自逐点赋色，因而完整保留最小值。同一段后续的诱导子图条件反例、最短奇圈问题与围长问题具有独立范围。接受的是这项来源和目标的对应。目标 P 的证明给肯定答案，同一宇宙实例中的反例推出目标的否定。相对一致性定理对模型作断言，站内仍需同一冻结目标的证明或否证回执。",
+  "source_digest": "599d445beb861c886e8b03edf7f4115ba613dedb1eb8c834f7b58dad225a52b7",
+  "target_id": "proposition"
+}
